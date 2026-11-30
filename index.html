@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сабадах Іван — портфоліо з кібербезпеки</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#16202b;--mute:#5b6b7c;--line:#d3dce6;--cisco:#0a7fb0;--htb:#4f9a00;--htbfill:#9fef00;--empty:#b7c3d0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#16212d;--ink:#e8eef4;--mute:#93a4b5;--line:#26364a;--cisco:#4cc3ee;--htb:#9fef00;--htbfill:#9fef00;--empty:#3a4d63}}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#16212d;--ink:#e8eef4;--mute:#93a4b5;--line:#26364a;--cisco:#4cc3ee;--htb:#9fef00;--htbfill:#9fef00;--empty:#3a4d63}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+h1,h2{font-family:Unbounded,Manrope,sans-serif;margin:0}
+h1{font-size:clamp(28px,6vw,48px);line-height:1.1;font-weight:700}
+h2{font-size:20px;font-weight:500}
+.sub{color:var(--mute);margin:12px 0 0;max-width:60ch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+a.btn{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;background:var(--card)}
+a.btn:hover,a.btn:focus-visible{border-color:var(--htb);outline:2px solid var(--htb);outline-offset:2px}
+section{margin-top:56px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:20px}
+.count{font-family:Unbounded,sans-serif;font-size:14px;color:var(--mute)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cert{display:block;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--cisco);border-radius:6px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.cert:hover,.cert:focus-visible{outline:2px solid var(--cisco);outline-offset:2px}
+.cert b{display:block}.cert span{color:var(--mute);font-size:14px}
+.hexes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 10px}
+.hex{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink);text-decoration:none;padding:6px;border-radius:8px}
+a.hex:hover,a.hex:focus-visible{outline:2px solid var(--htb);outline-offset:2px}
+.hex svg{width:84px;height:96px}
+.hex .n{font-weight:600;font-size:14px;margin-top:6px;overflow-wrap:anywhere}
+.hex .m{font-size:12px;color:var(--mute)}
+.hex.empty .n{color:var(--mute);font-weight:400}
+.cisco{--htb:var(--cisco);--htbfill:var(--cisco);--glyph:#fff}
+footer{margin-top:56px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Сабадах Іван</h1>
+    <p class="sub">Курсант групи ННІ-4-24-302 Кб.</p>
+    <div class="links" id="profile-links"></div>
+  </header>
+
+  <section>
+    <div class="head"><h2>Сертифікати Cisco</h2><span class="count" id="cert-count"></span></div>
+    <div class="hexes cisco" id="certs"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Hack The Box: машини</h2><span class="count" id="m-count"></span></div>
+    <div class="hexes" id="machines"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Hack The Box: челенджі</h2><span class="count" id="c-count"></span></div>
+    <div class="hexes" id="challenges"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Hack The Box: сертифікати</h2><span class="count" id="hc-count"></span></div>
+    <div class="hexes" id="htbcerts"></div>
+  </section>
+
+</main>
+
+<script>
+/* ===== ДАНІ: заміни name і url на свої. Порожній url = слот ще вільний ===== */
+var PROFILE = [
+  {label:"Профіль Hack The Box", url:""}
+];
+var CERTS = [
+  {name:"Сертифікат 1", detail:"Cisco", url:"https://drive.google.com/file/d/11JLRi7nEd4v1kaqUu6GZp0IMWoUo2GBI/view?usp=drive_link"},
+  {name:"Сертифікат 2", detail:"Cisco", url:"https://drive.google.com/file/d/1Ih8dMUCcsMvn2Q6kQhmRxgy52EEOZyKN/view?usp=drive_link"},
+  {name:"Сертифікат 3", detail:"Cisco", url:"https://drive.google.com/file/d/1uTkxc1OCIo9e2IJeltfYkyKuEGjuTuWT/view?usp=drive_link"},
+  {name:"Сертифікат 4", detail:"Cisco", url:"https://drive.google.com/file/d/1W3MpAq7yeA8rz169zvFzklP9v-n5GQVt/view?usp=drive_link"},
+  {name:"Сертифікат 5", detail:"Cisco", url:"https://drive.google.com/file/d/1g73-XCx_Q1Ehw4dXlL3gHvbulxN5h-qF/view?usp=drive_link"},
+  {name:"Сертифікат 6", detail:"Cisco", url:"https://drive.google.com/file/d/1isC91x-k-UXzXPQS21OaWT5votgi_LIE/view?usp=drive_link"},
+  {name:"Сертифікат 7", detail:"Cisco", url:"https://drive.google.com/file/d/1A4FJVe793b2QzmvtElXAo5kBiS9OZfNx/view?usp=drive_link"},
+  {name:"Сертифікат 8", detail:"Cisco", url:"https://drive.google.com/file/d/10HlxBwmXRqK84YKlVLGQozk64VY8WizD/view?usp=drive_link"},
+  {name:"Сертифікат 9", detail:"Cisco", url:"https://drive.google.com/file/d/11AXkPXfFUAGFlizjwL-ooRERYw5eeBcR/view?usp=drive_link"},
+  {name:"Сертифікат 10", detail:"Cisco", url:"https://drive.google.com/file/d/140Wmx_6VYbP6Z8dmUg9zr3x94IeNOvi7/view?usp=drive_link"},
+  {name:"Сертифікат 11", detail:"Cisco", url:"https://drive.google.com/file/d/1Nc466h0t5yKXHAU_7I24UXfTTcfFwGSX/view?usp=drive_link"},
+  {name:"Сертифікат 12", detail:"Cisco", url:"https://drive.google.com/file/d/1f0BKlB7D_4usQEUXrku9jv8eMHYEsphF/view?usp=drive_link"},
+  {name:"Сертифікат 13", detail:"Cisco", url:"https://drive.google.com/file/d/1mvrVv3kHsOGt3sYNDjlwlOfpWw0lkLn0/view?usp=drive_link"},
+  {name:"Сертифікат 14", detail:"Cisco", url:"https://drive.google.com/file/d/15edi3k_yVu2TlGAVq-eOpH41XKvUW-dS/view?usp=drive_link"},
+  {name:"Сертифікат 15", detail:"Cisco", url:"https://drive.google.com/file/d/1tgvmHyjKGJv6b-d-4zzy7Z_DlzdOURm1/view?usp=drive_link"}
+];
+var MACHINES = [
+  {name:"DutyBound", os:"Medium · Linux", url:"https://labs.hackthebox.com/achievement/machine/4255561/999"},{name:"Touch", os:"Easy · Windows", url:"https://labs.hackthebox.com/achievement/machine/4255561/987"},{name:"Layover", os:"Medium · Linux", url:"https://labs.hackthebox.com/achievement/machine/4255561/984"},{name:"Management", os:"Easy · Linux", url:"https://labs.hackthebox.com/achievement/machine/4255561/981"},{name:"DanglingTree", os:"Medium · Windows", url:"https://labs.hackthebox.com/achievement/machine/4255561/936"},
+  {name:"Cohort", os:"Easy · Linux", url:"https://labs.hackthebox.com/achievement/machine/4255561/933"},{name:"Bedside", os:"Medium · Linux", url:"https://labs.hackthebox.com/achievement/machine/4255561/927"},{name:"Paperwork", os:"Easy · Linux", url:"https://labs.hackthebox.com/achievement/machine/4255561/921"},{name:"Enigma", os:"Easy · Linux", url:"https://labs.hackthebox.com/achievement/machine/4255561/915"},{name:"Connected", os:"Easy · Linux", url:"https://labs.hackthebox.com/achievement/machine/4255561/906"}
+];
+var CHALLENGES = [
+  {name:"Last Call", cat:"Pwn", url:"https://labs.hackthebox.com/achievement/challenge/4255561/1851"},{name:"Forklifts R Us", cat:"Misc", url:"https://labs.hackthebox.com/achievement/challenge/4255561/1293"},{name:"SokobanHTB", cat:"GamePwn", url:"https://labs.hackthebox.com/achievement/challenge/4255561/1036"},{name:"Not Posixtive", cat:"Misc", url:"https://labs.hackthebox.com/achievement/challenge/4255561/952"},{name:"Broken Shell", cat:"Misc", url:"https://labs.hackthebox.com/achievement/challenge/4255561/883"},
+  {name:"r0bob1rd", cat:"Pwn", url:"https://labs.hackthebox.com/achievement/challenge/4255561/837"},{name:"Secure Server", cat:"Misc", url:"https://labs.hackthebox.com/achievement/challenge/4255561/769"},{name:"ShinyHunter", cat:"Misc", url:"https://labs.hackthebox.com/achievement/challenge/4255561/701"},{name:"Execute", cat:"Pwn", url:"https://labs.hackthebox.com/achievement/challenge/4255561/640"},{name:"Restaurant", cat:"Pwn", url:"https://labs.hackthebox.com/achievement/challenge/4255561/200"}
+];
+var HTBCERTS = [
+  {name:"Модуль 87", detail:"HTB Academy", url:"https://academy.hackthebox.com/achievement/2582062/87"},
+  {name:"Модуль 18", detail:"HTB Academy", url:"https://academy.hackthebox.com/achievement/2582062/18"},
+  {name:"Модуль 49", detail:"HTB Academy", url:"https://academy.hackthebox.com/achievement/2582062/49"},
+  {name:"Модуль 157", detail:"HTB Academy", url:"https://academy.hackthebox.com/achievement/2582062/157"},
+  {name:"Модуль 34", detail:"HTB Academy", url:"https://academy.hackthebox.com/achievement/2582062/34"},
+  {name:"Модуль 81", detail:"HTB Academy", url:"https://academy.hackthebox.com/achievement/2582062/81"}
+];
+/* ===== кінець даних ===== */
+
+var NS = "http://www.w3.org/2000/svg";
+function el(tag, cls, text){var e=document.createElement(tag); if(cls) e.className=cls; if(text) e.textContent=text; return e;}
+
+function hexSvg(done, glyph){
+  var s=document.createElementNS(NS,"svg"); s.setAttribute("viewBox","0 0 84 96"); s.setAttribute("aria-hidden","true");
+  var p=document.createElementNS(NS,"polygon"); p.setAttribute("points","42,3 80,25 80,71 42,93 4,71 4,25");
+  if(done){p.setAttribute("fill","var(--htbfill)");p.setAttribute("stroke","var(--htb)");p.setAttribute("stroke-width","3");}
+  else{p.setAttribute("fill","none");p.setAttribute("stroke","var(--empty)");p.setAttribute("stroke-width","2.5");p.setAttribute("stroke-dasharray","6 5");}
+  s.appendChild(p);
+  var t=document.createElementNS(NS,"text"); t.setAttribute("x","42"); t.setAttribute("y","57"); t.setAttribute("text-anchor","middle");
+  t.setAttribute("font-family","Unbounded, sans-serif"); t.setAttribute("font-size","26"); t.setAttribute("font-weight","700");
+  t.setAttribute("fill", done ? "var(--glyph,#10200a)" : "var(--empty)"); t.textContent=glyph; s.appendChild(t);
+  return s;
+}
+
+function renderHexes(list, rootId, countId, metaKey, noun){
+  var root=document.getElementById(rootId), done=0;
+  list.forEach(function(it,i){
+    var ok=!!(it.name && it.url); if(ok) done++;
+    var node = ok ? el("a","hex") : el("div","hex empty");
+    if(ok){node.href=it.url; node.target="_blank"; node.rel="noopener";}
+    node.appendChild(hexSvg(ok, (ok && rootId!=="certs" && rootId!=="htbcerts") ? it.name.charAt(0).toUpperCase() : String(i+1)));
+    node.appendChild(el("span","n", ok ? it.name : "Слот вільний"));
+    if(ok && it[metaKey]) node.appendChild(el("span","m", it[metaKey]));
+    root.appendChild(node);
+  });
+  document.getElementById(countId).textContent = done + " з " + list.length + " " + noun;
+}
+
+renderHexes(MACHINES,"machines","m-count","os","пройдено");
+renderHexes(CHALLENGES,"challenges","c-count","cat","розв’язано");
+renderHexes(CERTS,"certs","cert-count","detail","додано");
+renderHexes(HTBCERTS,"htbcerts","hc-count","detail","додано");
+
+(function(){
+  var root=document.createElement("div"), n=0;
+  CERTS.forEach(function(c){
+    var ok=!!c.url; if(ok) n++;
+    var a = ok ? el("a","cert") : el("div","cert");
+    if(ok){a.href=c.url; a.target="_blank"; a.rel="noopener";}
+    a.appendChild(el("b","",c.name)); a.appendChild(el("span","", ok ? c.detail : "Посилання буде додано"));
+    root.appendChild(a);
+  });
+  document.getElementById("cert-count").textContent = n + " з " + CERTS.length + " додано";
+  var pl=document.getElementById("profile-links");
+  PROFILE.forEach(function(p){ if(!p.url) return; var a=el("a","btn",p.label); a.href=p.url; a.target="_blank"; a.rel="noopener"; pl.appendChild(a); });
+})();
+</script>
+</body>
+</html>
