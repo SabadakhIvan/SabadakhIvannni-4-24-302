@@ -70,7 +70,7 @@ var P={thm:"TryHackMe",htb:"Hack The Box",cisco:"Cisco",tryhack:"TryHack",crypto
 var SEM={5:["thm","htb","cisco"],6:["tryhack","htb","cryptohack","picoctf"],7:["htb","thm","picoctf"],8:["htb"]};
 var NAV=[["home","Головна"],["certs","Сертифікати"],["s5","5 семестр"],["s6","6 семестр"],["s7","7 семестр"],["s8","8 семестр"],["achievements","Досягнення"]];
 
-var ACC=[["GitHub","SabadakhIvan","https://github.com/SabadakhIvan"],["Hack The Box","SabadakhIvan","https://app.hackthebox.com/users/4255561"]];
+var ACC=[["GitHub","SabadakhIvan","https://github.com/SabadakhIvan"],["Hack The Box","SabadakhIvan","https://profile.hackthebox.com/profile/01a21c06-4c5e-70ec-9035-2a1f8b7ecb20"],["Cisco Networking Academy","Сабадах Іван",""]];
 var CT=[
 ["Cisco Networking Academy",["+Computer Hardware Basics","+Operating Systems Basics","+Основи мереж","+Мережеві пристрої та початкова конфігурація","+Network Addressing and Basic Troubleshooting","+Network Support and Security","+Початок роботи з Cisco Packet Tracer","+Exploring Networking with Cisco Packet Tracer","+Вступ до IoT та цифрової трансформації","+Exploring Internet of Things with Cisco Packet Tracer","+Вступ до кібербезпеки","+Ethical Hacker","+Захист мережі","+Управління загрозами у кібербезпеці","+Безпека кінцевих вузлів"]],
 ["HTB Academy",["+Setting Up","+Linux Fundamentals","+Windows Fundamentals","+MacOS Fundamentals","+Introduction to Networking","+Intro to Network Traffic Analysis","Web Requests","Introduction to Active Directory","Introduction to Web Applications","Security Incident Reporting","Using the Metasploit Framework","Attacking Web Applications with Ffuf","Vulnerability Assessment","File Inclusion","File Transfers","SQL Injection Fundamentals","Brief Intro to Hardware Attacks"]],
@@ -83,7 +83,7 @@ var CT=[
 ];
 function wrap(t){var w=el("div");w.style.overflowX="auto";w.appendChild(t);return w;}
 function courseTable(items){var t=el("table");items.forEach(function(x,i){var ok=x.charAt(0)==="+",tr=el("tr");tr.appendChild(el("td","num",String(i+1)));tr.appendChild(el("td","",ok?x.slice(1):x));tr.appendChild(el("td",ok?"ok":"",ok?"Виконано":""));t.appendChild(tr);});return wrap(t);}
-function accTable(){var t=el("table"),h=el("tr");["Платформа","Нік","Акаунт"].forEach(function(x){h.appendChild(el("th","",x));});t.appendChild(h);ACC.forEach(function(a){var tr=el("tr"),td=el("td"),l=el("a","",a[2].replace("https://",""));tr.appendChild(el("td","",a[0]));tr.appendChild(el("td","",a[1]||"—"));l.href=a[2];l.target="_blank";l.rel="noopener";td.appendChild(l);tr.appendChild(td);t.appendChild(tr);});return wrap(t);}
+function accTable(){var t=el("table"),h=el("tr");["Платформа","Нік","Акаунт"].forEach(function(x){h.appendChild(el("th","",x));});t.appendChild(h);ACC.forEach(function(a){var tr=el("tr"),td=el("td"),l=el("a","",a[2].replace("https://",""));tr.appendChild(el("td","",a[0]));tr.appendChild(el("td","",a[1]||"—"));if(a[2]){l.href=a[2];l.target="_blank";l.rel="noopener";td.appendChild(l);}else td.textContent="—";tr.appendChild(td);t.appendChild(tr);});return wrap(t);}
 var NS="http://www.w3.org/2000/svg";
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e;}
 function svg(g){
@@ -106,7 +106,7 @@ function sec(title,count,node){
   var s=el("section"),h=el("div","head");h.appendChild(el("h2","",title));if(count)h.appendChild(el("span","count",count));
   s.appendChild(h);s.appendChild(node);return s;
 }
-function soon(txt){return el("div","soon",txt||"Тут з’являться бейджі та посилання.");}
+function soon(txt){return el("div","soon",txt||"Скоро.");}
 function link(href,cls,txt,on){var a=el("a",cls+(on?" on":""),txt);a.href=href;return a;}
 
 function page(h){
@@ -116,11 +116,11 @@ function page(h){
     var fr=el("iframe","sheetframe");fr.src="https://docs.google.com/spreadsheets/d/e/2PACX-1vT8aduiSClLE3dfp6ZKsQyimAV9h664pZpNUlMNgFA4MIvlTE9FQEEaG8r4lJGi1BKywQAsOJaZjqjr/pubhtml?widget=true&headers=false";fr.title="Сертифікати Сабадах";fr.loading="lazy";f.appendChild(fr);
     var sh=el("a","sheet");sh.href="https://docs.google.com/spreadsheets/d/1x8W7B0jeRFU2VfnSQ7ulaPrIoVhaixUM1GMnjIuwrc8/edit?usp=sharing";sh.target="_blank";sh.rel="noopener";sh.appendChild(el("b","","Сертифікати Сабадах"));sh.appendChild(el("span","","Відкрити таблицю в новій вкладці"));f.appendChild(sh);
     f.appendChild(sec("Мої акаунти","",accTable()));
-    f.appendChild(sec("5 семестр · Cisco",CISCO.length+" шт.",hexes(CISCO,"cisco",true)));
-    f.appendChild(sec("5 семестр · HTB Academy",ACAD.length+" шт.",hexes(ACAD,"",true)));
-    f.appendChild(sec("6 семестр","",soon()));f.appendChild(sec("7 семестр","",soon()));f.appendChild(sec("Інше","",soon()));
+    
+    
+    
   }else if(h==="achievements"){
-    f.appendChild(el("h1","","Досягнення"));f.appendChild(soon("Досягнення з’являться тут пізніше."));
+    f.appendChild(el("h1","","Досягнення"));
   }else if(m){
     var s=m[1],ps=SEM[s],p=m[2]&&ps.indexOf(m[2])>-1?m[2]:(s==="5"?"htb":ps[0]);
     f.appendChild(el("h1","",s+" семестр"));
@@ -131,12 +131,12 @@ function page(h){
       f.appendChild(sec("Сертифікати Academy",ACAD.length+" шт.",hexes(ACAD,"",true)));
     }else if(s==="5"&&p==="cisco"){
       f.appendChild(sec("Сертифікати Cisco",CISCO.length+" шт.",hexes(CISCO,"cisco",true)));
-    }else f.appendChild(soon());
+    }
   }else{
     f.appendChild(el("h1","","Сабадах Іван"));
     f.appendChild(el("p","sub","Курсант групи ННІ-4-24-302 Кб"));
     var t=el("div","tiles");
-    [["#s5","5 семестр","Hack The Box, Cisco"],["#s6","6 семестр","Скоро"],["#s7","7 семестр","Скоро"],["#s8","8 семестр","Скоро"],["#certs","Сертифікати","21 сертифікат"],["#achievements","Досягнення","Скоро"]].forEach(function(x){
+    [["#s5","5 семестр","Hack The Box, Cisco"],["#s6","6 семестр",""],["#s7","7 семестр",""],["#s8","8 семестр",""],["#certs","Сертифікати","21 сертифікат"],["#achievements","Досягнення",""]].forEach(function(x){
       var a=el("a","tile");a.href=x[0];a.appendChild(el("b","",x[1]));a.appendChild(el("span","",x[2]));t.appendChild(a);});
     f.appendChild(t);
   }
